@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import MovieCard from "./MovieCard";
+import AddMovie from "./AddMovie";
+import Fillter from "./Fillter";
 
-const MovieList = ({ movies, filterTitle, filterRate }) => {
+const MovieList = ({ movies, filterTitle, filterRate, add, setFilterTitle, setFilterRate }) => {
   const filteredMovies = movies.filter((movie) => {
     const matchesTitle = filterTitle
       ? movie.title.toLowerCase().includes(filterTitle.toLowerCase())
@@ -13,10 +15,18 @@ const MovieList = ({ movies, filterTitle, filterRate }) => {
   });
 
   return (
-    <div className="d-flex flex-wrap justify-content-center gap-5 mt-5">
-      {filteredMovies.map((movie) => (
-        <MovieCard movie={movie} key={movie.id} />
-      ))}
+    <div>
+      <AddMovie add={add} />
+      <Fillter
+        setFilterTitle={setFilterTitle}
+        setFilterRate={setFilterRate}
+        filterRate={filterRate}
+      />
+      <div className="d-flex flex-wrap justify-content-center gap-5 mt-5">
+        {filteredMovies.map((movie) => (
+          <MovieCard movie={movie} key={movie.id} />
+        ))}
+      </div>
     </div>
   );
 };

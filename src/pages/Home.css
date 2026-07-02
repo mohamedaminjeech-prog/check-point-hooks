@@ -1,0 +1,150 @@
+.home {
+  position: relative;
+  height: 100vh;
+  background-image: url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.95) 25%,
+      rgba(8, 8, 8, 0.55) 60%,
+      rgba(8, 8, 8, 0.2) 100%
+    ),
+    rgba(0, 0, 0, 0.4);
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  color: white;
+}
+
+.movie-tag {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: #ff4444;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.home h1 {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.home h1 span {
+  color: #ff3d3d;
+}
+
+.home p {
+  color: #d6d6d6;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 60px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 15px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: .35s;
+}
+
+.btn-primary {
+  background: #e50914;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #ff1d29;
+  transform: translateY(-4px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: black;
+  transform: translateY(-4px);
+}
+
+.movie-info {
+  display: flex;
+  gap: 50px;
+}
+
+.movie-info h3 {
+  font-size: 2rem;
+  color: #ff3d3d;
+}
+
+.movie-info span {
+  color: #bdbdbd;
+}
+
+@media (max-width: 900px) {
+  .home {
+    justify-content: center;
+    text-align: center;
+    padding: 0 25px;
+  }
+
+  .home h1 {
+    font-size: 2.8rem;
+  }
+
+  .home-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .movie-info {
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .home h1 {
+    font-size: 2.2rem;
+  }
+
+  .home p {
+    font-size: 1rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+}

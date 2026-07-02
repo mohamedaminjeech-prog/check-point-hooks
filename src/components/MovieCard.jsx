@@ -1,5 +1,6 @@
 import React from "react";
 import { Button, Card } from "react-bootstrap";
+import { useNavigate, useParams } from "react-router-dom";
 
 import ReactStarsModule from "react-stars";
 
@@ -7,6 +8,7 @@ import ReactStarsModule from "react-stars";
 const ReactStars = ReactStarsModule.default || ReactStarsModule;
 
 const MovieCard = ({ movie }) => {
+  const navigate = useNavigate();
   console.log(movie);
 
   return (
@@ -25,11 +27,13 @@ const MovieCard = ({ movie }) => {
       }}
       className="p-0 mb-5 h-50"
     >
-      <Card.Img
+      <Card.Img 
+        onClick={() => navigate(`/movieDescription/${movie.id}`)}
         style={{
           height: "350px",
           objectFit: "cover",
           borderBottom: "1px solid rgba(148, 163, 184, 0.18)",
+          cursor: "pointer",
         }}
         variant="top"
         src={movie.posterUrl}
@@ -100,6 +104,7 @@ const MovieCard = ({ movie }) => {
         </Card.Text>
 
         <Button
+        onClick={() => navigate(`/trailer/${movie.id}`)}
           variant="primary"
           style={{
             width: "100%",
@@ -116,7 +121,7 @@ const MovieCard = ({ movie }) => {
             boxShadow: "0 12px 24px rgba(37, 99, 235, 0.28)",
           }}
         >
-          Trailler
+          Trailer
         </Button>
       </Card.Body>
     </Card>
